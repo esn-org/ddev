@@ -14,7 +14,7 @@ if [ -f "${DDEV_APPROOT}/.ddev/.env.esn" ]; then
     source "${DDEV_APPROOT}/.ddev/.env.esn"
     set +a
     if [[ $DDEV_UPSTREAM_PROVIDER ]]; then
-        ddev pull $DDEV_UPSTREAM_PROVIDER --skip-files -y $@
+        ddev pull $DDEV_UPSTREAM_PROVIDER --skip-files -y "$@"
     else
       echo $fail_msg
     fi

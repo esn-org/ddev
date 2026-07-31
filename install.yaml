@@ -62,8 +62,9 @@ pre_install_actions:
 project_files:
   - settings.local.devmode.php
   - settings.local.perfmode.php
-  - scripts/provider-samples
+  - providers
   - commands/host
+  - config.esn.yaml
   # - commands/web/add-on-command
   # - commands/host/add-on-command-host
   # - web-build/Dockerfile.addon-template
