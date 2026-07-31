@@ -92,6 +92,14 @@ dependencies:
 # DDEV environment variables can be interpolated into these actions.
 # post_install_actions are executed in the context of the target project's .ddev directory.
 post_install_actions:
+  - |
+    if [ ! -f .env.esn ]; then
+      echo "File .ddev/.env.esn does not exist. I'm creating it now and don't forget to fill in the values!"
+      ddev dotenv set .ddev/.env.esn --ddev-upstream-provider cpanel
+      ddev dotenv set .ddev/.env.esn --remote-ssh-user
+      ddev dotenv set .ddev/.env.esn --remote-ssh-server
+      git add .env.esn
+    fi
   # - chmod +x ~/.ddev/commands/web/somecommand
   # - touch ${DDEV_APPROOT}/somefile.${GOOS}.${DDEV_WEBSERVER}
   # - perl -pi -e 's/oldstring/newstring/g' ${DDEV_APPROOT}/.ddev/docker-compose.addon-template.yaml
