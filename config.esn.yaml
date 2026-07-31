@@ -1,10 +1,9 @@
 #ddev-generated
-#annertech-ddev
+#esn-ddev
 hooks:
   post-start:
-    - exec-host: "ddev githooks"
-    - exec-host: "if [ ! $ANNERTECH_LOCAL_DEV ]; then ddev auth ssh; fi"
-    - exec-host: "ddev check-annertech-ddev"
+#    - exec-host: "ddev githooks"
+    - exec-host: "ddev auth ssh"
     - exec-host: "ddev devmode on"
   post-import-db:
     - exec: "drush cache:rebuild"

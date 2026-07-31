@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #ddev-generated
 #annertech-ddev
+#esn-ddev
 
 ## Description: Informs you about available test suites in current project
 ## Usage: tests

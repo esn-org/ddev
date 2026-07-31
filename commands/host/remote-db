@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #ddev-generated
 #annertech-ddev
+#esn-ddev
 
 ## Description: Get latest DB from live site
 ## Usage: remote-db
