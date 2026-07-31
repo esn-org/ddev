@@ -1,3 +1,6 @@
+#ddev-generated
+#esn-ddev
+
 # cPanel Provider.
 
 # This will pull a database from the cPanel account using ssh.

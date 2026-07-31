@@ -62,7 +62,7 @@ pre_install_actions:
 project_files:
   - settings.local.devmode.php
   - settings.local.perfmode.php
-  - scripts
+  - scripts/provider-samples
   - commands/host
   # - commands/web/add-on-command
   # - commands/host/add-on-command-host
