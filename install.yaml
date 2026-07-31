@@ -60,7 +60,10 @@ pre_install_actions:
 # If you use directories, they must be directories that are managed
 # by this add-on, or removal could remove things that are not owned by it
 project_files:
-  - docker-compose.addon-template.yaml
+  - settings.local.devmode.php
+  - settings.local.perfmode.php
+  - scripts
+  - commands/host
   # - commands/web/add-on-command
   # - commands/host/add-on-command-host
   # - web-build/Dockerfile.addon-template
