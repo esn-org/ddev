@@ -7,11 +7,11 @@
 ## Usage: remote-db
 ## Example: "ddev remote-db --skip-hooks"
 
-fail_msg="Couldn't identify provider, please set it with 'ddev dotenv set .ddev/.env.anner --ddev-upstream-provider [upsun|tibus|etc]' or use 'ddev pull' manually."
+fail_msg="Couldn't identify provider, please set it with 'ddev dotenv set .ddev/.env.esn --ddev-upstream-provider cpanel' or use 'ddev pull' manually."
 
-if [ -f "${DDEV_APPROOT}/.ddev/.env.anner" ]; then
+if [ -f "${DDEV_APPROOT}/.ddev/.env.esn" ]; then
     set -a
-    source "${DDEV_APPROOT}/.ddev/.env.anner"
+    source "${DDEV_APPROOT}/.ddev/.env.esn"
     set +a
     if [[ $DDEV_UPSTREAM_PROVIDER ]]; then
         ddev pull $DDEV_UPSTREAM_PROVIDER --skip-files -y $@
