@@ -15,4 +15,8 @@ db_pull_command:
     # set -x   # You can enable bash debugging output by uncommenting
     set -eu -o pipefail
     source "${DDEV_APPROOT}/.ddev/.env.esn"
+    if [ -z "${REMOTE_SSH_USER:-}" ] || [ -z "${REMOTE_SSH_SERVER:-}" ]; then
+      echo "REMOTE_SSH_USER or REMOTE_SSH_SERVER is not set in .ddev/.env.esn. Skipping SSH command." >&2
+      exit 1
+    fi
     ssh $REMOTE_SSH_USER@$REMOTE_SSH_SERVER "cd ~/public_html || { echo 'Drupal path not found' >&2; exit 1; }; vendor/bin/drush sql:dump --gzip" > .ddev/.downloads/db.sql.gz
