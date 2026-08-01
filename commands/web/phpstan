@@ -1,0 +1,7 @@
+#!/bin/bash
+
+## Description: Use phpstan on a Folder for checking deprecated and dirty code.
+## Usage: phpstan [path]
+## Example: "ddev phpstan web/modules/custom"
+
+./vendor/bin/phpstan analyse -vvv "$*"
