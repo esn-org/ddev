@@ -49,6 +49,8 @@ teardown() {
     [ "$status" -eq 0 ]
 
     # Check that files were copied
+    [ -f .ddev/phpcs.xml.dist ]
+    [ -f phpcs.xml.dist ]
     [ -f .ddev/config.esn.yaml ]
     [ -f .ddev/settings.local.devmode.php ]
     [ -f .ddev/settings.local.perfmode.php ]
@@ -57,4 +59,24 @@ teardown() {
     [ -d .ddev/commands/host ]
     [ -f .ddev/commands/host/devmode ]
     [ -f .ddev/commands/host/tests ]
+}
+
+@test "override and cleanup phpcs files" {
+    set -eu -o pipefail
+    
+    # Create conflicting files
+    echo "existing" > phpcs.xml.dist
+    echo "extra" > phpcs.xml
+    echo "extra2" > phpcs.standard.xml
+    
+    # Run the installation
+    run ddev add-on get "${DIR}"
+    [ "$status" -eq 0 ]
+    
+    # Verify phpcs.xml.dist was overridden
+    grep -q "#ddev-generated" phpcs.xml.dist
+    
+    # Verify other phpcs.*xml files were deleted
+    [ ! -f phpcs.xml ]
+    [ ! -f phpcs.standard.xml ]
 }
