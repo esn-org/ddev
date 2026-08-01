@@ -1,0 +1,7 @@
+#!/bin/bash
+
+## Description: Use phpcs on custom modules and themes following local phpcs.xml.dist config
+## Usage: phpcs
+## Example: "ddev phpcs"
+
+./vendor/bin/phpcs "$*"

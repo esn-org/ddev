@@ -65,6 +65,7 @@ project_files:
   - settings.local.perfmode.php
   - providers
   - commands/host
+  - commands/web
   - config.esn.yaml
   # - commands/web/add-on-command
   # - commands/host/add-on-command-host
