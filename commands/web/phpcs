@@ -1,4 +1,6 @@
 #!/bin/bash
+#ddev-generated
+#esn-ddev
 
 ## Description: Use phpcs on custom modules and themes following local phpcs.xml.dist config
 ## Usage: phpcs

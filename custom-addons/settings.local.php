@@ -1,4 +1,6 @@
 <?php
+#ddev-generated
+#esn-ddev
 
 // phpcs:ignoreFile
 

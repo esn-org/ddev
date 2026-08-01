@@ -16,8 +16,8 @@ echo_red() { echo -e "${RED}$1${NC}" >&2; }
 echo_green() { echo -e "${GREEN}$1${NC}" >&2; }
 echo_yellow() { echo -e "${YELLOW}$1${NC}" >&2; }
 
-echo_yellow "WARNING: 'ddev gen-local-files' is deprecated and will be removed in a future version."
-echo_ "Redirecting to 'ddev devmode on'..."
+echo_yellow "WARNING: 'ddev gen-local-files' is deprecated and will be removed in a future version. Use 'ddev devmode on' instead"
+echo "Redirecting to 'ddev devmode on'..."
 echo
 
 ddev devmode on

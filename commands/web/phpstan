@@ -1,4 +1,6 @@
 #!/bin/bash
+#ddev-generated
+#esn-ddev
 
 ## Description: Use phpstan on a Folder for checking deprecated and dirty code.
 ## Usage: phpstan [path]
