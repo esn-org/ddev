@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- #ddev-generated -->
+<ruleset name="ESN-DDEV">
+    <description>Default PHP CodeSniffer configuration for ESN DDEV projects.</description>
+    <arg name="colors"/>
+    <arg name="parallel" value="75"/>
+    <arg value="p"/>
+    <arg value="s"/>
+    <file>web/modules/custom</file>
+    <file>web/themes/custom</file>
+    <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,txt,md,yml,css"/>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <!-- Minified files don't have to comply with coding standards. -->
+    <exclude-pattern>*.min.css</exclude-pattern>
+    <exclude-pattern>*.min.js</exclude-pattern>
+
+    <!-- Use Drupal coding standards by default, adjust as needed -->
+    <rule ref="Drupal">
+        <!-- Example how you would disable a rule you are not compliant with yet:
+        <exclude name="Drupal.Commenting.Deprecated"/>
+        -->
+        <exclude name="Drupal.InfoFiles.AutoAddedKeys.Version"/>
+        <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
+    </rule>
+<!--    <rule ref="DrupalPractice"/>-->
+</ruleset>
+
+
