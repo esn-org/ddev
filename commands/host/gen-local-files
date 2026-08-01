@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#ddev-generated
+#esn-ddev
+
+## Description: Deprecated command. Use 'ddev devmode on' instead.
+## Usage: gen-local-files
+## Example: "ddev gen-local-files"
+
+# Colours
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+echo_red() { echo -e "${RED}$1${NC}" >&2; }
+echo_green() { echo -e "${GREEN}$1${NC}" >&2; }
+echo_yellow() { echo -e "${YELLOW}$1${NC}" >&2; }
+
+echo_yellow "WARNING: 'ddev gen-local-files' is deprecated and will be removed in a future version."
+echo_ "Redirecting to 'ddev devmode on'..."
+echo
+
+ddev devmode on
+

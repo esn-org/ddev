@@ -63,9 +63,10 @@ project_files:
   - phpcs.xml.dist
   - settings.local.devmode.php
   - settings.local.perfmode.php
-  - providers
-  - commands/host
-  - commands/web
+  - providers/
+  - commands/host/
+  - commands/web/
+  - custom-addons/
   - config.esn.yaml
   # - commands/web/add-on-command
   # - commands/host/add-on-command-host

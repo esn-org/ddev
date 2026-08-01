@@ -58,7 +58,19 @@ teardown() {
     [ -f .ddev/providers/cpanel.yaml ]
     [ -d .ddev/commands/host ]
     [ -f .ddev/commands/host/devmode ]
+    [ -f .ddev/commands/host/gen-local-files ]
     [ -f .ddev/commands/host/tests ]
+}
+
+@test "gen-local-files is deprecated and calls devmode on" {
+    set -eu -o pipefail
+    run ddev add-on get "${DIR}"
+    [ "$status" -eq 0 ]
+
+    # We can't easily run 'ddev gen-local-files' without a full ddev environment
+    # but we can check the content of the file
+    grep -q "deprecated" .ddev/commands/host/gen-local-files
+    grep -q "ddev devmode on" .ddev/commands/host/gen-local-files
 }
 
 @test "override and cleanup phpcs files" {
