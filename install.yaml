@@ -60,7 +60,6 @@ pre_install_actions:
 # If you use directories, they must be directories that are managed
 # by this add-on, or removal could remove things that are not owned by it
 project_files:
-  - phpcs.xml.dist
   - providers/
   - commands/host/
   - commands/web/
@@ -102,7 +101,7 @@ post_install_actions:
     # Remove any other phpcs.*xml files except our target one
     find "${DDEV_APPROOT}" -maxdepth 1 -name "phpcs.*xml*" ! -name "phpcs.xml.dist" -type f -delete
     # Force copy our phpcs.xml.dist to the project root
-    cp "${DDEV_APPROOT}/.ddev/phpcs.xml.dist" "${DDEV_APPROOT}/phpcs.xml.dist"
+    cp "${DDEV_APPROOT}/.ddev/custom-addons/phpcs.xml.dist" "${DDEV_APPROOT}/phpcs.xml.dist"
   - |
     if [ ! -f .env.esn ]; then
       echo "File .ddev/.env.esn does not exist. I'm creating it now and don't forget to fill in the values!"
