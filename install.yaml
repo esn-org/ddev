@@ -108,6 +108,7 @@ post_install_actions:
       ddev dotenv set .ddev/.env.esn --ddev-upstream-provider cpanel
       ddev dotenv set .ddev/.env.esn --remote-ssh-user
       ddev dotenv set .ddev/.env.esn --remote-ssh-server
+      ddev dotenv set .ddev/.env.esn --remote-domain
       git add .env.esn
     fi
   # - chmod +x ~/.ddev/commands/web/somecommand
