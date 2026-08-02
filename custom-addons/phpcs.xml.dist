@@ -4,6 +4,7 @@
     <description>Default PHP CodeSniffer configuration for ESN DDEV projects.</description>
     <arg name="colors"/>
     <arg name="parallel" value="75"/>
+    <arg name="report-width" value="120"/>
     <arg value="p"/>
     <arg value="s"/>
     <file>web/modules/custom</file>
@@ -24,5 +25,3 @@
     </rule>
 <!--    <rule ref="DrupalPractice"/>-->
 </ruleset>
-
-

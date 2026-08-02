@@ -33,9 +33,9 @@ fi
 # ---------------------------------------------------------------------------
 # Behat
 # ---------------------------------------------------------------------------
-if [ -f "${DDEV_APPROOT}/.ddev/.env.anner" ]; then
+if [ -f "${DDEV_APPROOT}/.ddev/.env.esn" ]; then
   set -a
-  source "${DDEV_APPROOT}/.ddev/.env.anner"
+  source "${DDEV_APPROOT}/.ddev/.env.esn"
   set +a
 fi
 

@@ -21,6 +21,19 @@ case $@ in
     echo -e "CSS/JS aggregation disabled, Twig debug settings enabled."
     cp "${DDEV_APPROOT}/.ddev/custom-addons/settings.local.php" "${DDEV_APPROOT}/${DDEV_DOCROOT}/sites/default/settings.local.php"
     cp "${DDEV_APPROOT}/.ddev/custom-addons/development.services.local.yml" "${DDEV_APPROOT}/${DDEV_DOCROOT}/sites/development.services.local.yml"
+
+    # Add stage_file_proxy origin if REMOTE_DOMAIN is set in .env.esn
+    if [ -f "${DDEV_APPROOT}/.ddev/.env.esn" ]; then
+      REMOTE_DOMAIN=$(ddev dotenv get "${DDEV_APPROOT}/.ddev/.env.esn" --remote-domain 2>/dev/null)
+      if [ -n "$REMOTE_DOMAIN" ]; then
+        echo -e "\n\$config['stage_file_proxy.settings']['origin'] = '$REMOTE_DOMAIN';" >> "${DDEV_APPROOT}/${DDEV_DOCROOT}/sites/default/settings.local.php"
+      else
+        echo -e "\e[1;33mWarning: REMOTE_DOMAIN is empty in .ddev/.env.esn. stage_file_proxy origin not set.\e[0m"
+      fi
+    else
+      echo -e "\e[1;33mWarning: .ddev/.env.esn not found. stage_file_proxy origin not set.\e[0m"
+    fi
+
     ddev exec drush status --fields=db-status | grep 'Connected' &>/dev/null && ddev exec drush php:eval "\Drupal::keyValue('development_settings')->setMultiple(['disable_rendered_output_cache_bins' => TRUE, 'twig_debug' => TRUE, 'twig_cache_disable' => TRUE]);";
     ddev exec drush cache:rebuild;
     ;;
