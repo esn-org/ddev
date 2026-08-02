@@ -5,14 +5,13 @@ DDEV workflow.
 > [!NOTE]
 > **This is an ESN tool!**  
 > 3rd party developers and agencies are encouraged to take what they need
-> and re-use rather than using the add-on directly.  
-> Rapid prototyping and our workflows will not be compatible with yours.  
-> Feature requests that you consider important _might_ not be accepted.
+> and re-use rather than using the add-on directly.
 
 ## Installation and Updating
 
-1. `ddev add-on get esn/esn-ddev`
-2. `git commit -m 'Add esn/esn-ddev addon'`
+```shell
+ddev add-on get esn-org/ddev
+```
 
 ## Features
 
@@ -34,6 +33,7 @@ Variables included in `.env.esn`:
 - `DDEV_UPSTREAM_PROVIDER`: Set to `cpanel` by default.
 - `REMOTE_SSH_USER`: SSH username for the remote server.
 - `REMOTE_SSH_SERVER`: SSH server hostname.
+- `REMOTE_DOMAIN`: Website remote domain.
 
 ## Automated Tests for a Project
 
